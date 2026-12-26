@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz cumpleaños, Gaby</title>
+<meta name="claude:search" content="Tarjeta de cumpleaños interactiva para Gaby. Se abre un sobre, se lee una carta y al final hay un regalo sorpresa. Estilo rosado con corazones.">
+<style>
+:root{color-scheme:light;--bg:#fde8ee;--card:#fffaf7;--tx:#4a2b35;--ac:#d6336c;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#2a1219;--card:#3b1d27;--tx:#ffe6ee;--ac:#ff7aa8}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#2a1219;--card:#3b1d27;--tx:#ffe6ee;--ac:#ff7aa8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--tx);font:17px/1.6 Georgia,serif;overflow-x:hidden}
+main{width:100%;max-width:420px;text-align:center}
+section{background:var(--card);border-radius:22px;padding:28px 22px;box-shadow:0 10px 30px #0002;animation:in .6s}
+[hidden]{display:none}
+h1{color:var(--ac);margin:.2em 0}
+.big{font-size:84px;line-height:1.2}
+button{margin-top:18px;border:0;border-radius:99px;padding:13px 28px;background:var(--ac);color:var(--card);font:bold 16px Georgia,serif;cursor:pointer}
+i{position:fixed;top:-30px;font-style:normal;animation:fall 4s linear forwards;pointer-events:none}
+@keyframes in{from{opacity:0;transform:translateY(20px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<main>
+<section id="a">
+<div class="big">💌</div>
+<p><b>Para:</b> Gaby ❤️<br><b>De:</b> Moises</p>
+<button data-go="b">Ábreme</button>
+</section>
+
+<section id="b" hidden>
+<h1>¡Feliz cumpleaños, Gaby! 🎂</h1>
+<p>Desde que te conocí en la Academia Milenio, en 2024, supe que contigo nadie se iba a aburrir. Graciosa, divertida y bien loquita (con cariño, ya sabes).</p>
+<p>Me alegra mucho ver cómo has avanzado: ahora en la UNSAAC, estudiando Ciencias de la Comunicación. Te queda perfecto, porque tienes chispa y sabes llegar a la gente.</p>
+<p>Eres una gran amiga y compañera. No pierdas nunca esa alegría que contagias.</p>
+<p>¿Y cómo sigue tu mamá? Me acuerdo de lo que me contaste y de verdad espero que se esté recuperando. Mándale mis mejores deseos.</p>
+<p><b>Hoy te toca disfrutar. Que sea un año lindo para ti y para los tuyos. Te quiero mucho, amiga.</b> 💕</p>
+<button data-go="c">Abre tu regalo 🎁</button>
+</section>
+
+<section id="c" hidden>
+<div class="big">🤗</div>
+<h1>¡Sorpresa!</h1>
+<p>Tu regalo es un abrazo pendiente y una salida para ponernos al día. Tú pones la fecha (y las locuras) 😄</p>
+<button data-go="b">Volver a leer</button>
+</section>
+</main>
+<script>
+document.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){
+document.querySelectorAll('section').forEach(function(s){s.hidden=s.id!==b.dataset.go});
+scrollTo(0,0);
+for(var n=0;n<30;n++){var e=document.createElement('i');e.textContent=['❤️','🌸','✨','🎈'][n%4];e.style.left=Math.random()*95+'vw';e.style.animationDelay=Math.random()*2+'s';document.body.appendChild(e);setTimeout(function(x){x.remove()},6500,e)}
+}});
+</script>
+</body>
+</html>
